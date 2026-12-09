@@ -1,0 +1,27 @@
+{
+  "assay": "bulk-rna-seq",
+  "dataset": "DEMO_RNAseq01",
+  "scope": "full",
+  "base_release": "",
+  "units": [
+    {
+      "unit": "LibA_S1_L001_R1_001_val",
+      "libraries": [
+        "LibA"
+      ]
+    }
+  ],
+  "workbook": "DEMO_RNAseq01.xlsx",
+  "readsets": [
+    {
+      "library": "LibA",
+      "layout": "paired",
+      "indexes": [],
+      "pattern": "LibA_S1_L001_{read}_001.fastq.gz"
+    }
+  ],
+  "additional_files": [
+    "processed/Tables/genesTPM.csv"
+  ],
+  "additional_dirs": []
+}

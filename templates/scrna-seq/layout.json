@@ -1,0 +1,19 @@
+{
+  "fields": [
+    "unit"
+  ],
+  "unit_files": [
+    "processed/{unit}/downstream_genefull_velocyto_cellbender/counts.h5ad"
+  ],
+  "unit_dirs": [
+    "processed/{unit}/downstream_genefull_velocyto_cellbender",
+    "processed/{unit}/downstream_genefull_velocyto_cellbender/cellbender"
+  ],
+  "shared_files": [],
+  "shared_dirs": [
+    "processed"
+  ],
+  "supplement_trees": [
+    "source/cellranger-logs"
+  ]
+}

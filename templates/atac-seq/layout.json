@@ -1,0 +1,24 @@
+{
+  "fields": [
+    "unit",
+    "target",
+    "timepoint"
+  ],
+  "unit_files": [
+    "processed/{target}/{timepoint}/{unit}/{unit}.fragments.bed",
+    "processed/{target}/{timepoint}/{unit}/{unit}.peaks.narrowPeak"
+  ],
+  "unit_dirs": [
+    "processed/{target}/{timepoint}/{unit}"
+  ],
+  "shared_files": [],
+  "shared_dirs": [
+    "processed",
+    "processed/metadata_processing",
+    "processed/scripts"
+  ],
+  "supplement_trees": [
+    "processed/metadata_processing",
+    "processed/scripts"
+  ]
+}

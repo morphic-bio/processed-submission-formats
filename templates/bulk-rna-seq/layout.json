@@ -1,0 +1,25 @@
+{
+  "fields": [
+    "unit"
+  ],
+  "unit_files": [
+    "processed/Counts/{unit}/quant.sf",
+    "processed/Counts/{unit}/quant.genes.sf"
+  ],
+  "unit_dirs": [
+    "processed/Counts/{unit}",
+    "processed/alignedfiles/{unit}",
+    "processed/filtered/{unit}",
+    "filtered/{unit}"
+  ],
+  "shared_files": [
+    "processed/Tables/genesRawCounts.csv"
+  ],
+  "shared_dirs": [
+    "processed/Tables",
+    "processed/trimmed",
+    "processed/alignedfiles",
+    "processed/filtered",
+    "filtered"
+  ]
+}

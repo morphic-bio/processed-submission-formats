@@ -1,0 +1,34 @@
+{
+  "assay": "perturb-seq",
+  "dataset": "DEMO_Perturbseq01",
+  "scope": "full",
+  "base_release": "",
+  "units": [
+    {
+      "unit": "Pool_DE",
+      "libraries": [
+        "Pool_DE_mRNA",
+        "Pool_DE_POLY"
+      ]
+    }
+  ],
+  "workbook": "DEMO_Perturbseq01.xlsx",
+  "readsets": [
+    {
+      "library": "Pool_DE_mRNA",
+      "layout": "paired",
+      "indexes": [],
+      "pattern": "Pool_DE_mRNA_S1_L001_{read}_001.fastq.gz"
+    },
+    {
+      "library": "Pool_DE_POLY",
+      "layout": "paired",
+      "indexes": [],
+      "pattern": "Pool_DE_POLY_S2_L001_{read}_001.fastq.gz"
+    }
+  ],
+  "additional_files": [
+    "processed/Pool_DE/QC/counts/gene_quantile_histogram.html"
+  ],
+  "additional_dirs": []
+}

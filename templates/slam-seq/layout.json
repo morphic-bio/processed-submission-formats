@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "unit"
+  ],
+  "unit_files": [
+    "processed/{unit}/counts/{unit}.SlamQuant.out"
+  ],
+  "unit_dirs": [
+    "processed/{unit}",
+    "processed/{unit}/counts",
+    "processed/{unit}/qc",
+    "processed/{unit}/logs",
+    "processed/{unit}/manifests",
+    "processed/{unit}/run"
+  ],
+  "shared_files": [],
+  "shared_dirs": [
+    "processed"
+  ],
+  "supplement_trees": [
+    "processed/{unit}/run/y_separated"
+  ]
+}

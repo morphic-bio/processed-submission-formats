@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "unit"
+  ],
+  "unit_files": [
+    "processed/{unit}/counts.h5ad",
+    "processed/{unit}/features/gene/features.h5ad"
+  ],
+  "unit_dirs": [
+    "processed/{unit}",
+    "processed/{unit}/features/gene",
+    "processed/{unit}/features/larry",
+    "processed/{unit}/QC/counts"
+  ],
+  "shared_files": [],
+  "shared_dirs": [
+    "processed",
+    "processed/documentation"
+  ],
+  "supplement_trees": [
+    "processed/documentation"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "assay": "slam-seq",
+  "dataset": "DEMO_SLAMseq01_DRACC_processed_v2",
+  "scope": "processed",
+  "base_release": "DEMO base release / DEMO_SLAMseq01",
+  "units": [
+    {
+      "unit": "TargetA-0h-1_S1",
+      "libraries": [
+        "LibA"
+      ]
+    }
+  ],
+  "workbook": "",
+  "readsets": [],
+  "additional_files": [
+    "processed/TargetA-0h-1_S1/counts/TargetA-0h-1_S1.SlamQuant.out.transitions.tsv",
+    "processed/TargetA-0h-1_S1/qc/TargetA-0h-1_S1.slam_qc.json"
+  ],
+  "additional_dirs": []
+}

@@ -1,0 +1,28 @@
+{
+  "assay": "scrna-seq",
+  "dataset": "DEMO_scRNAseq01",
+  "scope": "full",
+  "base_release": "",
+  "units": [
+    {
+      "unit": "Sample-Day-4",
+      "libraries": [
+        "Pool-A"
+      ]
+    }
+  ],
+  "workbook": "DEMO_scRNAseq01.xlsx",
+  "readsets": [
+    {
+      "library": "Pool-A",
+      "layout": "paired",
+      "indexes": [],
+      "pattern": "Pool-A_S1_L001_{read}_001.fastq.gz"
+    }
+  ],
+  "additional_files": [
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/filtered_counts.h5ad",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/summary.txt"
+  ],
+  "additional_dirs": []
+}

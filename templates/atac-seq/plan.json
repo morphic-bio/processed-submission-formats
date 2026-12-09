@@ -1,0 +1,22 @@
+{
+  "assay": "atac-seq",
+  "dataset": "DEMO_ATACseq01_DRACC_processed_v2",
+  "scope": "processed",
+  "base_release": "DEMO base release / DEMO_ATACseq01",
+  "units": [
+    {
+      "unit": "ATAC-TargetA-6h-1",
+      "target": "TargetA",
+      "timepoint": "6h",
+      "libraries": [
+        "LibA"
+      ]
+    }
+  ],
+  "workbook": "",
+  "readsets": [],
+  "additional_files": [
+    "processed/TargetA/6h/ATAC-TargetA-6h-1/ATAC-TargetA-6h-1_unstranded.bw"
+  ],
+  "additional_dirs": []
+}
