@@ -20,6 +20,7 @@ These are local package scopes. DRACC registration uses its own dataset types, p
 | `dataset` | Exact package basename. Avoid spaces in new delivery names. Names in these profiles begin with an ASCII letter or digit and may then include letters, digits, hyphen, underscore or period. Preserve case. |
 | `scope`, `base_release` | For a derived packet, record the stable base accession, assigned dataset ID or collection UUID and path. For full and raw packages use an empty base field. |
 | `units` | One entry per expected processed folder, including units whose payload is still missing. Use the sample/pool, quantification unit, or assay replicate indicated on the assay page. Record ATAC target and time point separately to generate its parent directories. |
+| `units[].y_policy` | `removed` or `none`, from the run's cell-line audit: `removed` for a KOLF-derived line, `none` for any other. It decides which Y-chromosome products the unit may carry. [Y-chromosome policy](#y-chromosome-policy) |
 | `units[].libraries` | Exact contributor library preparation IDs. Multiple units may refer to one multiplexed library, and one unit may refer to multiple capture libraries. The complete unit list comes from the study design. |
 | `workbook` | Exact received XLSX basename in `metadata/`. The common convention is `<dataset>.xlsx`. An existing name that differs remains valid as received. Leave empty for a processed-only packet. |
 | `readsets` | One group per library, run/flowcell, lane and chunk with a common filename stem. Give the library ID, `single` or `paired`, the explicit index reads (e.g. `["I1","I2"]`), and a filename pattern with one `{read}` token. Use an empty list for a processed-only packet. |
@@ -27,6 +28,19 @@ These are local package scopes. DRACC registration uses its own dataset types, p
 | `additional_dirs` | Intentional directories with no files, e.g. a release’s empty `filtered/`. Parents of all declared files are included automatically. |
 
 Start with the submitted design and expected manifest. Building the expected file list from the staged directory can make a missing sample appear complete. The printed tree is the union of the core files instantiated for **each** listed unit, shared files, raw/metadata where applicable, and the explicitly declared additions. An unlisted file or an extra directory, even an empty one, fails. Extra files can extend known folder families. To support a different primary layout, add an evidenced profile variant. Keep existing packet plans reproducible at their original git commit.
+
+## Y-chromosome policy
+
+Each unit's `y_policy` records whether Y-chromosome reads were removed from its read files. Take it from the run's cell-line audit, which traces each library to its parental line: `removed` for a KOLF-derived line, `none` for any other. A package never carries Y-positive files.
+
+| `y_policy` | Accepted | Refused |
+| --- | --- | --- |
+| `removed` | Read files whose names carry a `noY` token, such as `Aligned.sortedByCoord.out_noY.bam` or `<unit>_noY_R1_001.fastq.gz`, and the Y-removal records and trees the assay page lists | Names carrying a `Y` token, such as `_Y.bam` or `_Y_R1_001.fastq.gz`. Any BAM, CRAM, SAM or FASTQ file, or its index, without `noY` in its name: it holds every read, Y-chromosome reads included |
+| `none` | Unsplit read files in the folders the assay page lists | Names carrying a `Y` or `noY` token, and the Y-removal records and trees the assay page lists |
+
+The checker reads names only. A token is delimited by `_`, `.`, `-` or a path separator and is case-sensitive. The unit's own field values are skipped, so a target named `Y` is not a token. A file outside every unit folder is checked against every unit's policy: a `noY` file is accepted when any unit is `removed`, and a read file without `noY` is refused when any unit is `removed`. Keep the read files of a package with mixed policies in unit folders.
+
+The policy governs the read files a package derives: alignments and filtered reads. Count matrices, fragments, peaks and tracks keep their names. The cell-line audit records separately whether each was made from all reads or from Y-removed reads, and the dataset README states it. Raw reads under `source/` are the contributor's reads as submitted; the checker does not apply the policy to them.
 
 ## Raw reads and metadata
 
@@ -41,6 +55,8 @@ Use the current DRACC/DPC workbook revision for the study. The included plans ar
 - The units and readsets in the plan come from the contributor design, workbook and approved delivery manifest, not from a listing of the staged directory.
 - Each unit is named by its assay page's naming rule, and a unit released before keeps its released name.
 - Each entry in `additional_files` and `additional_dirs` is a deliverable that the dataset README describes; none is a job, staging or transfer record.
+- Each unit's `y_policy` matches the parental line that the run's cell-line audit records for its libraries: `removed` for a KOLF-derived line, `none` for any other.
+- For each unit whose `y_policy` is `removed`, the dataset README states whether each product was made from all reads or from Y-removed reads, as the cell-line audit records.
 - This plan covers the whole delivery: no separate transfer carries products that the assay page lists.
 - The tree printed by `layout.py` matches the delivery DRACC requested.
 - For a full or raw package, the workbook is the current DRACC/DPC revision for the study.

@@ -17,7 +17,7 @@
   "shared_dirs": [
     "processed"
   ],
-  "supplement_trees": [
+  "y_removed_trees": [
     "processed/{unit}/run/y_separated"
   ]
 }

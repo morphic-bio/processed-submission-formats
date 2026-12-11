@@ -10,13 +10,13 @@ Use these templates to plan a MorPhiC dataset package, check its names and direc
 | ATAC-seq | [NW per-replicate outputs](templates/atac-seq/) | Target, time point and sample directories |
 | SLAM-seq | [NW sample and time-course outputs](templates/slam-seq/) | Sample-prefixed quantification and QC files |
 
-Each template's page gives its required paths, where optional files may go, naming rules, a checklist and the variants it does not cover. All pages share one [format](docs/assay-pages.md). Agents follow [AGENTS.md](AGENTS.md).
+Each template's page gives its required paths, its products with their formats, where optional files may go, naming rules, a checklist and the variants it does not cover. All pages share one [format](docs/assay-pages.md). Agents follow [AGENTS.md](AGENTS.md).
 
 ## Run the checks
 
 Use Python 3.9+ and install the workbook reader with `python3 -m pip install -r requirements.txt` in your environment. The remote postcheck also uses an authenticated Globus CLI with listing access. Run the source check on the system that holds the files. All four commands are read-only on the payload.
 
-1. Copy the assay’s `plan.json` into the study’s private working records. Replace the synthetic values with the assigned dataset ID, biological units and library IDs. Enumerate every lane, read and agreed product using the contributor workbook and delivery manifest. Keep the approved plan outside the payload. [Naming and package rules](docs/package.md)
+1. Copy the assay’s `plan.json` into the study’s private working records. Replace the synthetic values with the assigned dataset ID, biological units and library IDs, and set each unit's `y_policy` from the run's cell-line audit. Enumerate every lane, read and agreed product using the contributor workbook and delivery manifest. Keep the approved plan outside the payload. [Naming and package rules](docs/package.md)
 2. Print the expected tree and compare it with the delivery requested by DRACC. Print the Before handoff form into the study records, tick each item, write its evidence and name the reviewer. [Checklist rules](docs/package.md#before-handoff)
 
    ```sh

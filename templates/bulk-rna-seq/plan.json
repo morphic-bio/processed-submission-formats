@@ -8,7 +8,8 @@
       "unit": "LibA_S1_L001_R1_001_val",
       "libraries": [
         "LibA"
-      ]
+      ],
+      "y_policy": "removed"
     }
   ],
   "workbook": "DEMO_RNAseq01.xlsx",
@@ -21,7 +22,15 @@
     }
   ],
   "additional_files": [
-    "processed/Tables/genesTPM.csv"
+    "processed/Tables/genesCounts.csv",
+    "processed/Tables/genesTPM.csv",
+    "processed/Tables/txRawCounts.csv",
+    "processed/Tables/txCounts.csv",
+    "processed/Tables/txTPM.csv",
+    "processed/Tables/featureCounts.csv",
+    "processed/Tables/stats.csv",
+    "processed/trimmed/LibA_S1_L001.trim_qc.html",
+    "processed/trimmed/LibA_S1_L001.trim_qc.json"
   ],
   "additional_dirs": []
 }

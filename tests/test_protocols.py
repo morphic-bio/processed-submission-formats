@@ -167,6 +167,62 @@ class Contract(unittest.TestCase):
         good["additional_files"] += [qc + n for n in ("star.stdout.log", "release_manifest.tsv", "label_transfer.tsv")]
         inventory(good)
 
+    def test_y_policy(self):
+        slam = self.plan("slam-seq")
+        run = "processed/TargetA-0h-1_S1/run/"
+
+        def refused(plan, field, name, error):
+            bad = copy.deepcopy(plan)
+            bad[field].append(name)
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, error):
+                inventory(bad)
+
+        # removed: only Y-removed reads; Y-positive and unsplit read files are refused
+        for name, error in (("star_Aligned.sortedByCoord.out_Y.bam", "Y-chromosome reads"),
+                            ("y_separated/TargetA-0h-1_S1_Y_R1_001.fastq.gz", "Y-chromosome reads"),
+                            ("star_Aligned.sortedByCoord.out.bam", "without noY"),
+                            ("star_Aligned.sortedByCoord.out.bam.bai", "without noY"),
+                            ("y_separated/TargetA-0h-1_S1_R1_001.fastq.gz", "without noY")):
+            refused(slam, "additional_files", run + name, error)
+        # none: no Y split, so every Y-removal product is refused and the full BAM is allowed
+        none = copy.deepcopy(slam)
+        none["units"][0]["y_policy"] = "none"
+        with self.assertRaisesRegex(ValueError, "y_policy is none"):
+            inventory(none)
+        none["additional_files"] = [n for n in none["additional_files"] if "noY" not in n]
+        none["additional_files"].append(run + "star_Aligned.sortedByCoord.out.bam")
+        inventory(none)
+        refused(none, "additional_dirs", run + "y_separated", "y_policy is none")
+        refused(none, "additional_files", run + "star_Aligned.sortedByCoord.out_Y.bam", "Y-chromosome reads")
+        atac = self.plan("atac-seq")
+        atac["units"][0]["y_policy"] = "none"
+        with self.assertRaisesRegex(ValueError, "y_policy is none"):
+            inventory(atac)
+        for policy, error in (("separated", "must be removed or none"), (None, "expected fields")):
+            bad = copy.deepcopy(slam)
+            if policy:
+                bad["units"][0]["y_policy"] = policy
+            else:
+                del bad["units"][0]["y_policy"]
+            with self.subTest(policy=policy), self.assertRaisesRegex(ValueError, error):
+                inventory(bad)
+        # a unit's own names are not product tokens
+        named = self.plan("atac-seq")
+        named["units"][0].update(target="Y", unit="ATAC-Y-6h-1")
+        named["additional_files"] = [f"processed/Y/6h/ATAC-Y-6h-1/ATAC-Y-6h-1{s}" for s in ("_unstranded.bw", ".y_readnames.txt")]
+        inventory(named)
+        refused(named, "additional_files", "processed/Y/6h/ATAC-Y-6h-1/ATAC-Y-6h-1_Y.bam", "Y-chromosome reads")
+        # outside unit folders, every unit's policy applies
+        mixed = self.plan("bulk-rna-seq")
+        mixed["units"].append({"unit": "LibB_val", "libraries": ["LibB"], "y_policy": "none"})
+        mixed["readsets"].append(dict(mixed["readsets"][0], library="LibB", pattern="LibB_S2_L001_{read}_001.fastq.gz"))
+        kept = "processed/filtered/LibA_S1_L001_R1_001_val/LibA_S1_L001_R1_001_val_noY_mate1.fastq.gz"
+        mixed["additional_files"] += [kept, "processed/alignedfiles/LibB_val/Aligned.sortedByCoord.out.bam",
+                                      "processed/trimmed/LibA_noY_R1.fq.gz"]
+        inventory(mixed)
+        refused(mixed, "additional_files", "processed/trimmed/LibB_R1.fq.gz", "outside unit folders")
+        refused(mixed, "additional_files", "processed/filtered/LibB_val/LibB_val_noY_mate1.fastq.gz", "y_policy is none")
+
     def test_destination_drift(self):
         p, root, output, form = self.materialize(self.plan("atac-seq"))
         freeze(p, root, output, form)
@@ -219,7 +275,8 @@ class Contract(unittest.TestCase):
                 self.assertEqual(re.findall(r"^## (.+)$", page, re.M), sections)
                 self.assertTrue(f"`{folder.name}`" in page, "the plan's assay value is missing from the page")
                 layout = read_json(profile)
-                for key in ("fields", "unit_files", "unit_dirs", "shared_files", "shared_dirs", "supplement_trees"):
+                for key in ("fields", "unit_files", "unit_dirs", "shared_files", "shared_dirs", "supplement_trees",
+                            "y_removed_files", "y_removed_trees"):
                     for pattern in layout.get(key, []):
                         self.assertTrue(f"`{pattern}`" in page, f"{key} entry `{pattern}` missing from the assay page")
                 self.assertIn(f"python3 scripts/layout.py templates/{folder.name}/plan.json", page)

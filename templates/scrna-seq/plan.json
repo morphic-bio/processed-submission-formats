@@ -8,7 +8,8 @@
       "unit": "Sample-Day-4",
       "libraries": [
         "Pool-A"
-      ]
+      ],
+      "y_policy": "none"
     }
   ],
   "workbook": "DEMO_scRNAseq01.xlsx",
@@ -21,8 +22,22 @@
     }
   ],
   "additional_files": [
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/unfiltered_counts.h5ad",
     "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/filtered_counts.h5ad",
-    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/summary.txt"
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/final_counts.h5ad",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/default_singlet_filtered_counts.h5ad",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/non_empty_barcodes.txt",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/filtered_barcodes_with_scores.txt",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/doublet_barcodes.txt",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/adaptive_qc_threshold.json",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/summary.txt",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/gene_quantile_histogram.html",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/gene_quantile_histogram.png",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/cellbender/cellbender_counts.log",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/cellbender/cellbender_counts.pdf",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/cellbender/cellbender_counts_cell_barcodes.csv",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/cellbender/cellbender_counts_metrics.csv",
+    "processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/cellbender/cellbender_counts_report.html"
   ],
   "additional_dirs": []
 }

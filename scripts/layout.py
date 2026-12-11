@@ -8,6 +8,12 @@ TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
 # Job, staging and transfer records that past uploads carried inside packages; they belong in the run record.
 RUN_RECORD = re.compile(r"globus|nohup|manifest_row|^(transfer|upload|staged|skipped)_|^complete$|\.(pid|lock|ok|done)$",
                         re.IGNORECASE)
+# Y-chromosome products (docs/package.md#y-chromosome-policy). Reads split off the Y chromosome carry a `Y` token
+# and the remaining reads a `noY` token. Read files without `noY` hold every read, Y-chromosome reads included.
+Y_READS = re.compile(r"(^|[_./-])Y([_./-]|$)")
+NO_Y = re.compile(r"(^|[_./-])noY([_./-]|$)")
+READ_FILE = re.compile(r"\.(bam|cram|sam|fastq|fq)(\.(gz|bai|crai|csi))?$|\.(bai|crai|csi)$", re.IGNORECASE)
+Y_POLICIES = ("removed", "none")
 
 
 def check(condition, message):
@@ -83,11 +89,15 @@ def inventory(plan):
     units = items(plan["units"], "units")
     check(units, "declare at least one unit")
     seen_units = set()
+    owners = []
     for unit in units:
-        fields(unit, [*profile["fields"], "libraries"])
+        fields(unit, [*profile["fields"], "libraries", "y_policy"])
         values = {key: token(unit[key]) for key in profile["fields"]}
         check(values["unit"] not in seen_units, f"duplicate unit: {values['unit']}")
         seen_units.add(values["unit"])
+        check(unit["y_policy"] in Y_POLICIES, f"y_policy of unit {values['unit']} must be removed or none")
+        owner = {"policy": unit["y_policy"], "values": values, "dirs": set(), "records": set(), "trees": set()}
+        owners.append(owner)
         member_ids = [token(v) for v in items(unit["libraries"], "libraries")]
         check(member_ids and len(set(member_ids)) == len(member_ids), "supply distinct library IDs per unit")
         libraries.update(member_ids)
@@ -98,6 +108,11 @@ def inventory(plan):
         if scope != "raw":
             add_outputs(values, profile["unit_files"])
             permitted.update(p.format(**values) for p in profile["unit_dirs"])
+            owner["records"] = {p.format(**values) for p in profile.get("y_removed_files", [])}
+            owner["trees"] = {PurePosixPath(p.format(**values)) for p in profile.get("y_removed_trees", [])}
+            trees.update(owner["trees"])
+            owner["dirs"] = owner["trees"] | {PurePosixPath(p.format(**values)) for p in profile["unit_dirs"] +
+                                              [t for t in profile.get("supplement_trees", []) if "{" in t]}
     if scope != "raw":
         add_outputs({}, profile["shared_files"])
         permitted.update(profile["shared_dirs"])
@@ -133,16 +148,37 @@ def inventory(plan):
     def allowed_parent(directory):
         return str(directory) in permitted or directory in trees or bool(trees.intersection(directory.parents))
 
+    def y_rule(name):
+        """Apply the Y policy of the unit whose folder holds the path; outside unit folders, every unit's."""
+        path = PurePosixPath(name)
+        mine = [o for o in owners if o["dirs"].intersection({path, *path.parents})]
+        found = mine or owners
+        policies = {o["policy"] for o in found}
+        masked = name  # a unit's own names, such as a target, are not product tokens
+        for value in sorted({v for o in found for v in o["values"].values()}, key=len, reverse=True):
+            masked = re.sub(rf"(?<![A-Za-z0-9]){re.escape(value)}(?![A-Za-z0-9])", "U", masked)
+        check(not Y_READS.search(masked), f"Y-chromosome reads declared: {name}; packages carry no Y-positive files")
+        no_y = bool(NO_Y.search(masked))
+        record = (name in set().union(*(o["records"] for o in found)) or
+                  any(o["trees"].intersection({path, *path.parents}) for o in found))
+        check(not (no_y or record) or "removed" in policies, "Y-removal product declared " +
+              ("in a unit whose y_policy is none" if mine else "where no unit has y_policy removed") + f": {name}")
+        check(no_y or not READ_FILE.search(path.name) or "removed" not in policies, "read file without noY declared " +
+              ("in a unit whose y_policy is removed" if mine else "outside unit folders in a package with a Y-removed unit") +
+              f": {name}; read files without noY include Y-chromosome reads")
+
     for name in items(plan["additional_files"], "additional_files"):
         path = PurePosixPath(deliverable(name))
         check(allowed_parent(path.parent), f"unsupported additional file directory: {path.parent}")
         if name.endswith((".fastq.gz", ".fq.gz")):
             check(path.parts[0] not in ("metadata", "source"), "declare raw FASTQs in readsets")
+        y_rule(name)
         add(name)
     for name in items(plan["additional_dirs"], "additional_dirs"):
         deliverable(name)
         check(allowed_parent(PurePosixPath(name)) or (name == "filtered" and scope != "raw"),
               f"unsupported explicit directory: {name}")
+        y_rule(name)
         check(name not in dirs, f"duplicate explicit directory: {name}")
         dirs.add(name)
     for name in files | dirs:

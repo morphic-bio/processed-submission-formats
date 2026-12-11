@@ -10,7 +10,7 @@ An MSK-style Perturb-seq package. Each pool has one processed folder holding its
 | One unit is | One processed pool |
 | Unit fields | `unit` |
 | Libraries per unit | Every capture library of the pool, each with its own contributor library ID: expression, guide capture and, when supplied, lineage capture |
-| Example plan | `full`: one pool with an expression and a guide library, paired reads in one lane each |
+| Example plan | `full`: one pool with expression, guide and lineage libraries, paired reads in one lane each, and every product of the reference pool folder. `y_policy` is `none` |
 | Reference release | MSK Perturb-seq, May 2026 internal release |
 
 ## Package layout
@@ -44,6 +44,19 @@ These supplement trees accept declared files at any depth:
 
 A file directly in `processed/{unit}/QC/` fails; QC files go in `QC/counts/`. Declare intentional empty directories in `additional_dirs`. Any other file or directory fails the check. [Plan fields](../../docs/package.md#fill-the-plan)
 
+## Products
+
+Paths are relative to `processed/{unit}/`. The reference release's pool folder holds every product listed.
+
+| Product | Format | Contents | Present |
+| --- | --- | --- | --- |
+| `counts.h5ad` | AnnData (HDF5) | Expression count matrix | Required |
+| `features/gene/features.h5ad` | AnnData (HDF5) | Feature matrix of the `gene` feature class | Required |
+| `features/larry/features.h5ad` | AnnData (HDF5) | Lineage feature matrix | Pools with a lineage library |
+| `QC/counts/gene_quantile_histogram.html`, `QC/counts/gene_quantile_histogram.png` | HTML, PNG | QC plot of the count matrix | Optional |
+
+No product of this assay is a read file, so the [Y-chromosome policy](../../docs/package.md#y-chromosome-policy) changes nothing in this tree. Record each unit's `y_policy` all the same. The example uses `none`.
+
 ## Naming and content
 
 - Name each unit with the pool name used in the release.
@@ -73,11 +86,16 @@ DEMO_Perturbseq01/
   processed/Pool_DE/QC/
   processed/Pool_DE/QC/counts/
   processed/Pool_DE/QC/counts/gene_quantile_histogram.html
+  processed/Pool_DE/QC/counts/gene_quantile_histogram.png
   processed/Pool_DE/counts.h5ad
   processed/Pool_DE/features/
   processed/Pool_DE/features/gene/
   processed/Pool_DE/features/gene/features.h5ad
+  processed/Pool_DE/features/larry/
+  processed/Pool_DE/features/larry/features.h5ad
   source/
+  source/Pool_DE_LARRY_S3_L001_R1_001.fastq.gz
+  source/Pool_DE_LARRY_S3_L001_R2_001.fastq.gz
   source/Pool_DE_POLY_S2_L001_R1_001.fastq.gz
   source/Pool_DE_POLY_S2_L001_R2_001.fastq.gz
   source/Pool_DE_mRNA_S1_L001_R1_001.fastq.gz

@@ -10,7 +10,7 @@ A JAX-style single-cell package. Each demultiplexed sample has one processed fol
 | One unit is | One demultiplexed biological sample |
 | Unit fields | `unit` |
 | Libraries per unit | The sample's library preparation ID. Samples multiplexed on chip each list their shared pool library ID. |
-| Example plan | `full`: one sample from one pooled library, paired reads in one lane |
+| Example plan | `full`: one sample from one pooled library, paired reads in one lane, with every product of the reference sample folder. `y_policy` is `none` |
 | Reference release | JAX scRNA-seq, May 2026 internal release |
 
 ## Package layout
@@ -41,11 +41,28 @@ These supplement trees accept declared files at any depth:
 
 Declare intentional empty directories in `additional_dirs`. Any other file or directory fails the check. [Plan fields](../../docs/package.md#fill-the-plan)
 
+## Products
+
+Paths are relative to `processed/{unit}/downstream_genefull_velocyto_cellbender/` unless they start with `source/`. The reference release's sample folder holds every product listed. Declare the optional ones supplied.
+
+| Product | Format | Contents | Present |
+| --- | --- | --- | --- |
+| `counts.h5ad` | AnnData (HDF5) | Count matrix | Required |
+| `unfiltered_counts.h5ad`, `filtered_counts.h5ad`, `final_counts.h5ad`, `default_singlet_filtered_counts.h5ad` | AnnData (HDF5) | Matrix variants; the dataset README names the cell population of each and the default | Optional |
+| `non_empty_barcodes.txt`, `filtered_barcodes_with_scores.txt`, `doublet_barcodes.txt` | Text | Barcode lists | Optional |
+| `adaptive_qc_threshold.json` | JSON | QC thresholds | Optional |
+| `summary.txt` | Text | Processing summary | Optional |
+| `gene_quantile_histogram.html`, `gene_quantile_histogram.png` | HTML, PNG | QC plot | Optional |
+| `cellbender/cellbender_counts.log`, `cellbender_counts_report.html`, `cellbender_counts.pdf`, `cellbender_counts_metrics.csv`, `cellbender_counts_cell_barcodes.csv` | Text, HTML, PDF, CSV | CellBender log, report, metrics and cell barcodes | Optional |
+| `source/cellranger-logs/<any depth>` | Text | Contributor processing logs | Optional, full and raw scopes |
+
+No product of this assay is a read file, so the [Y-chromosome policy](../../docs/package.md#y-chromosome-policy) changes nothing in this tree. Record each unit's `y_policy` all the same: a read file added later follows it. The example uses `none`.
+
 ## Naming and content
 
 - Name each unit with the sample name used in the release, keeping the contributor's spelling and case. The example's `Sample-Day-4` follows the released form.
 - The folder name `downstream_genefull_velocyto_cellbender` preserves the recorded processing history. Selecting the template performs no analysis.
-- The released sample folder also holds filtered and unfiltered matrix variants, barcode lists, QC and a `cellbender/` directory. Declare each by its released name.
+- The released sample folder also holds the matrix variants, barcode lists, QC and `cellbender/` outputs listed under Products. Declare each by its released name.
 - Document the cell population in each matrix and identify the intended default in the dataset README.
 - Contributor processing logs go under `source/cellranger-logs/` in full and raw scopes.
 
@@ -70,9 +87,24 @@ DEMO_scRNAseq01/
   processed/
   processed/Sample-Day-4/
   processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/adaptive_qc_threshold.json
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/cellbender/
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/cellbender/cellbender_counts.log
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/cellbender/cellbender_counts.pdf
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/cellbender/cellbender_counts_cell_barcodes.csv
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/cellbender/cellbender_counts_metrics.csv
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/cellbender/cellbender_counts_report.html
   processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/counts.h5ad
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/default_singlet_filtered_counts.h5ad
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/doublet_barcodes.txt
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/filtered_barcodes_with_scores.txt
   processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/filtered_counts.h5ad
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/final_counts.h5ad
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/gene_quantile_histogram.html
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/gene_quantile_histogram.png
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/non_empty_barcodes.txt
   processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/summary.txt
+  processed/Sample-Day-4/downstream_genefull_velocyto_cellbender/unfiltered_counts.h5ad
   source/
   source/Pool-A_S1_L001_R1_001.fastq.gz
   source/Pool-A_S1_L001_R2_001.fastq.gz

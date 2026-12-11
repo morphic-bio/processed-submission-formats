@@ -8,14 +8,38 @@
       "unit": "TargetA-0h-1_S1",
       "libraries": [
         "LibA"
-      ]
+      ],
+      "y_policy": "removed"
     }
   ],
   "workbook": "",
   "readsets": [],
   "additional_files": [
     "processed/TargetA-0h-1_S1/counts/TargetA-0h-1_S1.SlamQuant.out.transitions.tsv",
-    "processed/TargetA-0h-1_S1/qc/TargetA-0h-1_S1.slam_qc.json"
+    "processed/TargetA-0h-1_S1/counts/TargetA-0h-1_S1.SlamQuant.out.mismatches.tsv",
+    "processed/TargetA-0h-1_S1/counts/TargetA-0h-1_S1.SlamQuant.out.mismatchdetails.tsv",
+    "processed/TargetA-0h-1_S1/counts/TargetA-0h-1_S1.SlamQuant.out.top_mismatches",
+    "processed/TargetA-0h-1_S1/counts/TargetA-0h-1_S1.SlamQuant.out.diagnostics",
+    "processed/TargetA-0h-1_S1/counts/TargetA-0h-1_S1.SlamQuant.cB.tsv",
+    "processed/TargetA-0h-1_S1/qc/TargetA-0h-1_S1.slam_qc.json",
+    "processed/TargetA-0h-1_S1/qc/TargetA-0h-1_S1.slam_qc.html",
+    "processed/TargetA-0h-1_S1/logs/star.stdout.log",
+    "processed/TargetA-0h-1_S1/logs/star.stderr.log",
+    "processed/TargetA-0h-1_S1/logs/star.time.log",
+    "processed/TargetA-0h-1_S1/RUN_COMMAND.sh",
+    "processed/TargetA-0h-1_S1/run/star_Log.final.out",
+    "processed/TargetA-0h-1_S1/run/star_Log.out",
+    "processed/TargetA-0h-1_S1/run/star_Log.progress.out",
+    "processed/TargetA-0h-1_S1/run/star_SJ.out.tab",
+    "processed/TargetA-0h-1_S1/run/star_quant.sf",
+    "processed/TargetA-0h-1_S1/run/star_quant.genes.sf",
+    "processed/TargetA-0h-1_S1/run/star_quant.genes.tximport.sf",
+    "processed/TargetA-0h-1_S1/run/star_SlamQuant.grandslam.tsv",
+    "processed/TargetA-0h-1_S1/run/star_slam_qc.json",
+    "processed/TargetA-0h-1_S1/run/star_slam_qc.html",
+    "processed/TargetA-0h-1_S1/run/star_Aligned.sortedByCoord.out_noY.bam",
+    "processed/TargetA-0h-1_S1/run/y_separated/TargetA-0h-1_S1_noY_R1_001.fastq.gz",
+    "processed/TargetA-0h-1_S1/run/y_separated/TargetA-0h-1_S1_noY_R2_001.fastq.gz"
   ],
   "additional_dirs": []
 }

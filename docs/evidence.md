@@ -18,6 +18,10 @@ Each profile's core product paths were matched by name and file type in a repres
 
 Other released variants are not covered: a scRNA-seq completion packet that stores sample folders at its own root, a UCSF Perturb-seq revision that uses `processed/{alignments,counts_h5ad}/`, and packets carrying an explicit `WITHDRAWN_` label. Treat corrections and supplements according to their own scope.
 
+## Y-chromosome products
+
+Two reference releases hold Y-chromosome products, and our bulk RNA-seq submissions held them too. The ATAC-seq release holds a `.y_readnames.txt` in each replicate folder; its processing submission sent the Y-chromosome and Y-removed BAM and FASTQ files in a separate large-file leg. The SLAM-seq release holds the unsplit, `_Y` and `_noY` BAMs in each unit's `run/` folder and `_Y_` and `_noY_` read pairs in `run/y_separated/`. Our bulk RNA-seq submission from a KOLF-derived line held `noY` BAMs and FASTQs, and one from a line without Y removal held the unsplit BAM; neither dataset's release includes BAM or FASTQ files. The scRNA-seq and Perturb-seq releases hold no read files beyond `source/`. The checker follows the policy in [package.md](package.md#y-chromosome-policy), so it refuses the SLAM-seq release's `_Y` and unsplit files.
+
 ## Our submissions
 
 Our processing submissions reached the processing collection in layouts that differ from the released ones. The release notes, upload manifests and rename maps that connect them are in the private records. Some manifests inventory only one leg of a delivery or describe the layout before a correction.

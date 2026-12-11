@@ -7,8 +7,9 @@ Every assay page has the sections below, in this order, with these exact heading
 | Heading | Contents |
 | --- | --- |
 | `# <Assay> · <variant>` | The title, then one or two sentences: whose layout this is and what one package holds. |
-| `## At a glance` | A table giving the plan's `assay` value, what one unit is, the unit fields, the libraries listed for each unit, the example plan's scope and the reference release: contributor, month and packet, without the dataset name. |
+| `## At a glance` | A table giving the plan's `assay` value, what one unit is, the unit fields, the libraries listed for each unit, the example plan's scope and `y_policy`, and the reference release: contributor, month and packet, without the dataset name. |
 | `## Package layout` | The core paths required for each unit and once per package, with their scopes. Then the directories that accept declared files directly, the supplement trees that accept them at any depth, and any empty directory seen in releases. Copy patterns from `layout.json` verbatim, in backticks. |
+| `## Products` | A table of what one unit and one package hold: path, format, contents and when each is present: required, optional, or only for a unit whose `y_policy` is `removed` or `none`. Mark products seen only in a submission. Then a short paragraph on what the [Y-chromosome policy](package.md#y-chromosome-policy) changes for this assay, giving any `y_removed_files` and `y_removed_trees` patterns from `layout.json` verbatim. |
 | `## Naming and content` | How units and products are named, which optional products exist, and what must be recorded about each product (read or cell population, reference, software and version). |
 | `## Raw reads and metadata` | Read naming, index reads, the unit-to-library mapping and workbook points for this assay. For a processed-only example, say which base the packet relies on. |
 | `## Example` | The `layout.py` command for the template's `plan.json` and its exact output in a `text` block. |

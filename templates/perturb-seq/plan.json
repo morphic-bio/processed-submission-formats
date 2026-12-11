@@ -8,8 +8,10 @@
       "unit": "Pool_DE",
       "libraries": [
         "Pool_DE_mRNA",
-        "Pool_DE_POLY"
-      ]
+        "Pool_DE_POLY",
+        "Pool_DE_LARRY"
+      ],
+      "y_policy": "none"
     }
   ],
   "workbook": "DEMO_Perturbseq01.xlsx",
@@ -25,10 +27,18 @@
       "layout": "paired",
       "indexes": [],
       "pattern": "Pool_DE_POLY_S2_L001_{read}_001.fastq.gz"
+    },
+    {
+      "library": "Pool_DE_LARRY",
+      "layout": "paired",
+      "indexes": [],
+      "pattern": "Pool_DE_LARRY_S3_L001_{read}_001.fastq.gz"
     }
   ],
   "additional_files": [
-    "processed/Pool_DE/QC/counts/gene_quantile_histogram.html"
+    "processed/Pool_DE/QC/counts/gene_quantile_histogram.html",
+    "processed/Pool_DE/QC/counts/gene_quantile_histogram.png",
+    "processed/Pool_DE/features/larry/features.h5ad"
   ],
   "additional_dirs": []
 }

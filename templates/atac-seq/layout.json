@@ -20,5 +20,8 @@
   "supplement_trees": [
     "processed/metadata_processing",
     "processed/scripts"
+  ],
+  "y_removed_files": [
+    "processed/{target}/{timepoint}/{unit}/{unit}.y_readnames.txt"
   ]
 }

@@ -10,13 +10,20 @@
       "timepoint": "6h",
       "libraries": [
         "LibA"
-      ]
+      ],
+      "y_policy": "removed"
     }
   ],
   "workbook": "",
   "readsets": [],
   "additional_files": [
-    "processed/TargetA/6h/ATAC-TargetA-6h-1/ATAC-TargetA-6h-1_unstranded.bw"
+    "processed/TargetA/6h/ATAC-TargetA-6h-1/ATAC-TargetA-6h-1.peaks.summits.bed",
+    "processed/TargetA/6h/ATAC-TargetA-6h-1/ATAC-TargetA-6h-1_unstranded.bw",
+    "processed/TargetA/6h/ATAC-TargetA-6h-1/ATAC-TargetA-6h-1.summary.txt",
+    "processed/TargetA/6h/ATAC-TargetA-6h-1/ATAC-TargetA-6h-1.summary.txt.macs3_frag_peaks.tsv",
+    "processed/TargetA/6h/ATAC-TargetA-6h-1/ATAC-TargetA-6h-1.chromap.stdout.log",
+    "processed/TargetA/6h/ATAC-TargetA-6h-1/ATAC-TargetA-6h-1.chromap.stderr.log",
+    "processed/TargetA/6h/ATAC-TargetA-6h-1/ATAC-TargetA-6h-1.y_readnames.txt"
   ],
   "additional_dirs": []
 }
