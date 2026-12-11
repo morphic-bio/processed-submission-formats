@@ -105,7 +105,7 @@ DEMO_ATACseq01_DRACC_processed_v2/
 ## Not covered
 
 - BAM/BAI and filtered FASTQ legs outside the derived-results tree.
-- Each replicate folder of the reference release also holds three `{unit}.large_files.globus_*` transfer records. The checker refuses them, so a plan that reproduces that release fails at this commit.
+- Each replicate folder of the reference release also holds three `{unit}.large_files.globus_*` transfer records. New packages keep such records in the run record, and the checker refuses them.
 - An output set that differs from the exemplar's.
 
 ## Evidence

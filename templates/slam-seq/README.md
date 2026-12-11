@@ -138,7 +138,7 @@ DEMO_SLAMseq01_DRACC_processed_v2/
 
 - An earlier base release of the reference dataset has a different layout.
 - An older NW SLAM workbook header needs its own reviewed mapping before the workbook check can read it.
-- Each unit folder of the reference release also holds the unsplit `run/star_Aligned.sortedByCoord.out.bam` beside the `noY` BAM, `run/star_Aligned.sortedByCoord.out_Y.bam`, `run/y_separated/{unit}_Y_R1_001.fastq.gz` and `_Y_R2_001.fastq.gz`, and `manifests/globus_batch.tsv`. The checker refuses these under either `y_policy`, so a plan that reproduces that release fails at this commit.
+- Each unit folder of the reference release also holds the unsplit `run/star_Aligned.sortedByCoord.out.bam` beside the `noY` BAM, `run/star_Aligned.sortedByCoord.out_Y.bam`, `run/y_separated/{unit}_Y_R1_001.fastq.gz` and `_Y_R2_001.fastq.gz`, and `manifests/globus_batch.tsv`. New packages follow the [Y-chromosome policy](../../docs/package.md#y-chromosome-policy) and keep transfer records in the run record, and the checker refuses these files under either `y_policy`.
 
 ## Evidence
 

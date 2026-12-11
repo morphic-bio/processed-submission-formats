@@ -1,6 +1,6 @@
 # Processed submission formats for MorPhiC handoffs to EMBL-EBI
 
-Use these templates to plan a MorPhiC dataset package, check its names and directory structure on the source filesystem, and verify the delivered copy. They describe layouts observed in EBI’s MorPhiC Internal Releases and reconciled with our processing submissions. Scope and filenames belong to the particular release. A package check and a DRACC ingestion receipt answer separate questions. [How the layouts were established](docs/evidence.md) · [MorPhiC contribution guide](https://github.com/morphic-bio/morphic-documentation/wiki/MorPhiC-Data-Contribution-Guide)
+Use these templates to plan a MorPhiC dataset package, check its names and directory structure on the source filesystem, and verify the delivered copy. They apply to future submissions of processed data, giving them a consistent naming convention and organization derived from layouts observed in EBI’s MorPhiC Internal Releases and reconciled with our processing submissions. They do not revise earlier releases. Scope and filenames belong to the particular release. A package check and a DRACC ingestion receipt answer separate questions. [How the layouts were established](docs/evidence.md) · [MorPhiC contribution guide](https://github.com/morphic-bio/morphic-documentation/wiki/MorPhiC-Data-Contribution-Guide)
 
 | Assay | Starting template | Released layout represented |
 | --- | --- | --- |
